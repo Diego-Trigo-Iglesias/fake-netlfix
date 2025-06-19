@@ -1,13 +1,27 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { NxWelcome } from './nx-welcome';
+import { Component, computed, inject } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { MoviesService } from './features/movies/movies.service';
+import { HeroComponent } from './layout/hero/hero';
+import { Navbar } from './layout/navbar/navbar';
 
 @Component({
-  imports: [NxWelcome, RouterModule],
+  imports: [RouterOutlet, HeroComponent, Navbar  ],
   selector: 'app-root',
   templateUrl: './app.html',
-  styleUrl: './app.css',
 })
 export class App {
-  protected title = 'fake-netflix';
+  private readonly _moviesService = inject(MoviesService);
+  heroMovie = computed(()=> this._moviesService.selectedMovie()) 
+  showButton = false;
+
+
+  constructor() {
+    window.addEventListener('scroll', () => {
+      this.showButton = window.scrollY > 100;
+    });
+  }
+
+  goTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }
