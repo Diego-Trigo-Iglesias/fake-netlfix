@@ -47,7 +47,7 @@ export class SearchComponent {
     });
   }
 
-  getImageUrl(posterPath: string): string {
+  getImageUrl(posterPath: string | null): string {
     return this._imageService.getImageUrl(posterPath);
   }
 

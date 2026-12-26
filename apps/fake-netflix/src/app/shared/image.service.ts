@@ -7,14 +7,13 @@ import { Injectable } from '@angular/core';
 export class ImageService {
 
   private readonly IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/w500';
-  private readonly DEFAULT_POSTER_PATH = '/assets/images/default-poster.png';  
-  private readonly BACKDROP_PATH = '/assets/images/default-backdrop.png';
+  private readonly DEFAULT_IMAGE = '/default-poster.svg';
 
   
 
-  getImageUrl(posterPath: string | null, type: 'poster' | 'backdrop' = 'poster'): string {
+  getImageUrl(posterPath: string | null): string {
   if (!posterPath) {
-    return type === 'poster' ? this.DEFAULT_POSTER_PATH : this.BACKDROP_PATH;
+    return this.DEFAULT_IMAGE;
   }
   
   // Si la ruta es local (empieza con /mock-images), úsala directamente

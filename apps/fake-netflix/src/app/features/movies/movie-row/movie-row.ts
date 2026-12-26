@@ -15,7 +15,7 @@ export class MovieRow {
   private readonly _imageService = inject(ImageService);
   
 
-  getImageUrl(posterPath: string): string {
+  getImageUrl(posterPath: string | null): string {
     return this._imageService.getImageUrl(posterPath);
   }
 

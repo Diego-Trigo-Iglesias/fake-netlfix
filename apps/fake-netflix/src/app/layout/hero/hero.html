@@ -2,7 +2,7 @@
 @if(movieData){
 <div class="relative h-[80vh] w-full">
   <div class="absolute inset-0">
-    <img src="https://image.tmdb.org/t/p/w500{{movieData.backdrop_path}}" alt="{{movieData.title}}"
+    <img [src]="images.getImageUrl(movieData.backdrop_path)" alt="{{movieData.title}}"
       class="object-cover w-full h-full">
     <div class="absolute inset-0 bg-gradient-to-r from-black via-black/50 to-transparent"></div>
   </div>

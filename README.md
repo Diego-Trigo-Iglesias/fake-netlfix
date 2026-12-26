@@ -9,6 +9,6 @@ npm ci
 npx nx serve fake-netflix
 ```
 
-Para ver películas hace falta una clave de la API de TMDB en `apps/fake-netflix/src/app/features/movies/movies.service.ts`. No subas la clave al repositorio.
+Sin configurar nada muestra películas de ejemplo. Para ver las reales, pon tu clave de la API de TMDB en `apps/fake-netflix/src/app/features/movies/movies.service.ts`, sin subirla al repositorio.
 
 Para compilar: `npx nx build fake-netflix`.
