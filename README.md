@@ -1,8 +1,10 @@
 # Fake Netflix
 
-Copia de la portada de Netflix hecha con Angular 20, Tailwind CSS y Nx. Muestra películas en tendencia, populares y resultados de búsqueda de [TMDB](https://www.themoviedb.org/).
+Copia de la portada de Netflix hecha con Angular 22, Tailwind CSS y Nx. Muestra películas en tendencia, populares y resultados de búsqueda de [TMDB](https://www.themoviedb.org/).
 
 ## Uso
+
+Requiere Node.js 22.22.3 o superior, o 24.15 o superior.
 
 ```sh
 npm ci

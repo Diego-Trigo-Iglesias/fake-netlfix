@@ -1,12 +1,12 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal, effect } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Movie } from '../../../features/movies/models/movies.interface';
 import { MoviesService } from '../../../features/movies/movies.service';
 import { ImageService } from './../../../shared/image.service';
-import { toObservable } from '@angular/core/rxjs-interop';
-import { switchMap, debounceTime, distinctUntilChanged, catchError, of } from 'rxjs';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { switchMap, debounceTime, distinctUntilChanged, of } from 'rxjs';
 
 @Component({
   selector: 'app-search',
@@ -24,27 +24,14 @@ export class SearchComponent {
   private readonly _imageService = inject(ImageService);
 
   constructor() {
-    effect(() => {
-      // Convertimos la señal a observable para usar rxjs
-      toObservable(this.searchQuery)
-        .pipe(
-          debounceTime(300), // Esperamos 300ms para no llamar en cada tecla
-          distinctUntilChanged(), // Solo si cambia realmente
-          switchMap(query => {
-            if (!query.trim()) {
-              // Si está vacío, devolvemos array vacío
-              return of({ results: [] });
-            }
-            return this._moviesService.searchMovie(query)
-              .pipe(
-                catchError(() => of({ results: [] })) // En caso de error devolver vacío
-              );
-          })
-        )
-        .subscribe(result => {
-          this.movies.set(result.results ?? []);
-        });
-    });
+    toObservable(this.searchQuery)
+      .pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        switchMap((query) => (query.trim() ? this._moviesService.searchMovie(query) : of({ results: [] }))),
+        takeUntilDestroyed()
+      )
+      .subscribe(({ results }) => this.movies.set(results));
   }
 
   getImageUrl(posterPath: string | null): string {

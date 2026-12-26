@@ -8,11 +8,15 @@
   "targets": {
     "build": {
       "executor": "@angular/build:application",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/apps/fake-netflix",
         "browser": "apps/fake-netflix/src/main.ts",
-        "polyfills": ["zone.js"],
+        "polyfills": [
+          "zone.js"
+        ],
         "tsConfig": "apps/fake-netflix/tsconfig.app.json",
         "assets": [
           {
@@ -20,7 +24,9 @@
             "input": "apps/fake-netflix/public"
           }
         ],
-        "styles": ["apps/fake-netflix/src/styles.css"]
+        "styles": [
+          "apps/fake-netflix/src/styles.css"
+        ]
       },
       "configurations": {
         "production": {
@@ -66,7 +72,7 @@
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint"
+      "command": "eslint apps/fake-netflix"
     },
     "serve-static": {
       "continuous": true,

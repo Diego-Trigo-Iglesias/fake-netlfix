@@ -19,7 +19,8 @@ export class MovieDetails {
   private readonly _imageService = inject(ImageService);
 
   movie = rxResource({
-    stream: () => this._moviesService.getMovieById(this.movieId())
+    params: () => this.movieId(),
+    stream: ({ params }) => this._moviesService.getMovieById(params)
   });
 
   goBack(): void {
