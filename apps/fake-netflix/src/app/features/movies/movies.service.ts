@@ -63,7 +63,7 @@ getMovieById(movieId: string): Observable<Movie> {
   }
 
   searchMovie(query: string): Observable<MovieResponse> {
-    return this._http.get<MovieResponse>(`${this._apiUrl}/search/movie?api_key=${this._apiKey}&query=${query}`)
+    return this._http.get<MovieResponse>(`${this._apiUrl}/search/movie?api_key=${this._apiKey}&query=${encodeURIComponent(query)}`)
       .pipe(
         catchError(() => of(MOCK_MOVIE_RESPONSE))
       );
